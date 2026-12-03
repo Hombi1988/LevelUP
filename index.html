@@ -194,27 +194,33 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
 .dsheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;
   padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
 .dsheet .inner{max-width:720px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
-.micwrap{display:flex;flex-direction:column;align-items:center;margin:16px 0 14px}
-.mic{width:88px;height:88px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;color:#0b1a13;
+.micwrap{display:flex;flex-direction:column;align-items:center;margin:8px 0 12px}
+.mic{width:72px;height:72px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;color:#0b1a13;
   background:linear-gradient(135deg,#7cf5c0,#3ecf8e 50%,#1fa8a0);box-shadow:0 0 22px rgba(62,207,142,.45);padding:0}
-.mic svg{width:38px;height:38px}
+.mic svg{width:32px;height:32px}
 .mic.an{animation:puls 1.6s ease-out infinite}
 .mic.aus{background:var(--card2);color:var(--muted);box-shadow:none;border:1px solid var(--line)}
 @keyframes puls{0%{box-shadow:0 0 0 0 rgba(62,207,142,.45),0 0 22px rgba(62,207,142,.45)}
   100%{box-shadow:0 0 0 26px rgba(62,207,142,0),0 0 22px rgba(62,207,142,.45)}}
 .dstatus{margin-top:12px;color:var(--accent);font-weight:600;letter-spacing:.03em;text-align:center;font-size:14px}
 .dstatus.aus{color:var(--muted)}
-.dfeld{position:relative;flex:1;min-height:150px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.dfeld:focus-within{border-color:var(--accent)}
-.dfeld .hl,.dfeld textarea{position:absolute;inset:0;margin:0;padding:14px;font:15px/1.5 inherit;font-family:inherit;
-  white-space:pre-wrap;word-wrap:break-word;overflow-wrap:break-word;overflow-y:auto;letter-spacing:normal}
-.dfeld .hl{color:var(--text);pointer-events:none}
-.dfeld .hl b{color:var(--accent);font-weight:700}
-.dfeld textarea{background:transparent;border:0;border-radius:14px;color:transparent;caret-color:var(--text);resize:none;min-height:0;outline:none}
-.dfeld textarea::placeholder{color:var(--muted)}
-.dchips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.dchips span{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
-.dchips span b{color:var(--accent)}
+.ziele{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}
+.ziel{padding:10px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  font-size:12.5px;font-weight:600;text-align:center;line-height:1.3}
+.ziel.akt{border-color:var(--accent);background:rgba(62,207,142,.15);color:var(--accent);box-shadow:0 0 14px rgba(62,207,142,.3)}
+.ziel .ok{display:block;height:14px;font-size:12px;color:var(--accent)}
+.vorschau{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
+.vf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.vf.akt{border-color:var(--accent);box-shadow:0 0 0 2px rgba(62,207,142,.15)}
+.vf .l{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.vf.akt .l{color:var(--accent)}
+.vf .t{font-size:15px;color:var(--text);line-height:1.45;min-height:22px;outline:none;white-space:pre-wrap;word-wrap:break-word}
+.vf .t:empty::before{content:'—';color:var(--muted)}
+.vf .t[contenteditable=true]:focus:empty::before{content:''}
+.vf .t .zw{color:var(--muted)}
+.vf.akt .t.live::after{content:'';display:inline-block;width:2px;height:16px;background:var(--accent);vertical-align:-3px;margin-left:2px;
+  animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .dgo{padding:14px;border:0;border-radius:12px;font-weight:700;font-size:16px;color:var(--on-accent);
   background:var(--accent);box-shadow:0 0 18px rgba(62,207,142,.35)}
 .dgo:disabled{opacity:.4;box-shadow:none}
@@ -287,7 +293,7 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
       <h3>Alles löschen</h3>
       <div class="stack"><button class="danger" id="alles-loeschen">Alle Einträge löschen</button></div>
     </div>
-    <div class="footer">Level UP · By René Homberger · v2.7</div>
+    <div class="footer">Level UP · By René Homberger · v2.8</div>
   </section>
 </main>
 
@@ -316,7 +322,7 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
 
     <div id="dikt-wrap">
       <button type="button" class="dikt-btn" id="dikt-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg> Diktieren</button>
-      <div class="dikt-hint" id="dikt-hint">Alles in einem Zug sagen, die App füllt die Felder aus</div>
+      <div class="dikt-hint" id="dikt-hint">Sprechen und mit Knöpfen wählen, wohin der Text kommt</div>
     </div>
     <label for="f-titel">Was hast du erreicht? *</label>
     <input id="f-titel" maxlength="120" placeholder="z. B. Projekt abgeschlossen, Wettkampf gewonnen">
@@ -361,10 +367,21 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
       <button type="button" class="mic" id="d-mic" aria-label="Mikrofon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg></button>
       <div class="dstatus" id="d-status"></div>
     </div>
-    <div class="dfeld"><div class="hl" id="d-hl" aria-hidden="true"></div>
-      <textarea id="d-text" spellcheck="false" placeholder="z. B. «Military gewonnen. Aufgabe … Ergebnis …»"></textarea></div>
-    <div class="dchips"><span>Zuerst: was erreicht</span><span>dann <b>Aufgabe</b></span><span><b>Ergebnis</b></span><span><b>Kennzahl</b></span><span><b>Beleg</b></span><span><b>Kategorie</b></span></div>
-    <button class="dgo" id="d-go">Übernehmen</button>
+    <div class="ziele" id="d-ziele">
+      <button type="button" class="ziel" data-f="titel">Erreicht<span class="ok"></span></button>
+      <button type="button" class="ziel" data-f="aufgabe">Aufgabe<span class="ok"></span></button>
+      <button type="button" class="ziel" data-f="ergebnis">Ergebnis<span class="ok"></span></button>
+      <button type="button" class="ziel" data-f="kennzahl">Kennzahl<span class="ok"></span></button>
+      <button type="button" class="ziel" data-f="beleg">Beleg<span class="ok"></span></button>
+    </div>
+    <div class="vorschau" id="d-vorschau">
+      <div class="vf" data-f="titel"><div class="l">Was hast du erreicht?</div><div class="t" id="d-t-titel"></div></div>
+      <div class="vf" data-f="aufgabe"><div class="l">Aufgabe</div><div class="t" id="d-t-aufgabe"></div></div>
+      <div class="vf" data-f="ergebnis"><div class="l">Ergebnis</div><div class="t" id="d-t-ergebnis"></div></div>
+      <div class="vf" data-f="kennzahl"><div class="l">Kennzahl</div><div class="t" id="d-t-kennzahl"></div></div>
+      <div class="vf" data-f="beleg"><div class="l">Beleg</div><div class="t" id="d-t-beleg"></div></div>
+    </div>
+    <button class="dgo" id="d-go" style="margin-top:10px">Übernehmen</button>
   </div>
 </div>
 
@@ -654,7 +671,8 @@ function schliesseFormular(){
 $('fab').addEventListener('click', () => oeffneFormular(null));
 
 /* ---------- Diktieren ---------- */
-// Zerlegt gesprochenen Text anhand der Schlüsselwörter in die Felder
+// Felder, in die diktiert werden kann; «kategorie» nur über das gesprochene Schlüsselwort
+const DFELDER = ['titel','aufgabe','ergebnis','kennzahl','beleg'];
 const SCHLUESSEL = [
   ['aufgabe',  /^aufgaben?$/],
   ['ergebnis', /^ergebnis(se)?$/],
@@ -662,98 +680,133 @@ const SCHLUESSEL = [
   ['beleg',    /^belege?$/],
   ['kategorie',/^kategorie$/]
 ];
-function diktatZerlegen(text){
-  const roh = String(text || '').replace(/ß/g, 'ss').replace(/\s+/g, ' ').trim();
-  const teile = { titel:'', aufgabe:'', ergebnis:'', kennzahl:'', beleg:'', kategorie:'' };
-  if (!roh) return teile;
-  // Wörter mit Position finden; Schlüsselwort = Wort ohne Satzzeichen
+// Teilt Text an gesprochenen Schlüsselwörtern auf. start = Feld für den Text vor dem ersten Schlüsselwort.
+function verteile(text, start){
+  const roh = String(text || '').replace(/ß/g, 'ss');
   const re = /[A-Za-zÄÖÜäöüéèàç]+/g; let m, marken = [];
   while ((m = re.exec(roh))){
-    const w = m[0].toLowerCase();
     const angehaengt = roh.charAt(m.index - 1) === '-' || roh.charAt(m.index + m[0].length) === '-';
-    const s = angehaengt ? null : SCHLUESSEL.find(k => k[1].test(w));
-    if (s) marken.push({ feld:s[0], start:m.index, ende:m.index + m[0].length });
+    const k = angehaengt ? null : SCHLUESSEL.find(x => x[1].test(m[0].toLowerCase()));
+    if (k) marken.push({ feld:k[0], start:m.index, ende:m.index + m[0].length });
   }
-  const abschnitt = (a, b) => roh.slice(a, b);
-  teile.titel = abschnitt(0, marken.length ? marken[0].start : roh.length);
-  marken.forEach((mk, i) => {
-    const t = abschnitt(mk.ende, i + 1 < marken.length ? marken[i + 1].start : roh.length);
-    teile[mk.feld] = teile[mk.feld] ? teile[mk.feld] + ' ' + t : t;
-  });
-  const putzen = (t, feld) => {
-    t = t.replace(/^[\s:,.;\-–]+/, '').replace(/[\s,;:\-–]+$/, '').trim();
-    // Füllwörter am Anfang weglassen, z. B. «Ergebnis war ein 30. Rang» → «30. Rang»
-    if (feld !== 'titel' && feld !== 'aufgabe'){
-      t = t.replace(/^(ist|war|sind|waren|lautet|lauten)\s+/i, '');
-      if (feld === 'ergebnis') t = t.replace(/^(ein|eine|einen)\s+(?=\d)/i, '');
-    }
-    t = t.replace(/\b(\d+)\s+(Rang|Platz)\b/g, '$1. $2');
-    if (feld === 'aufgabe' || feld === 'ergebnis'){
-      if (t && !/[.!?]$/.test(t) && /[.!?]\s/.test(t)) t += '.';
-    } else t = t.replace(/\.+$/, '');
-    if (feld === 'kennzahl' || feld === 'beleg') return t;
-    return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
-  };
-  Object.keys(teile).forEach(k => teile[k] = putzen(teile[k], k));
-  // Ohne Schlüsselwörter: erster Satz = Titel, Rest = Aufgabe
-  if (!marken.length){
-    const satz = roh.match(/^(.+?[.!?])\s+(.+)$/);
-    if (satz){ teile.titel = putzen(satz[1], 'titel'); teile.aufgabe = putzen(satz[2], 'aufgabe'); }
+  const teile = [[start, roh.slice(0, marken.length ? marken[0].start : roh.length)]];
+  marken.forEach((mk, i) => teile.push([mk.feld, roh.slice(mk.ende, i + 1 < marken.length ? marken[i + 1].start : roh.length)]));
+  // Ende = zuletzt gesprochenes Feld (die Kategorie ist kein Knopf und zählt dafür nicht)
+  const felder = marken.filter(mk => mk.feld !== 'kategorie');
+  return { teile: teile.filter(t => t[1].trim()), ende: felder.length ? felder[felder.length - 1].feld : start };
+}
+function verbinden(a, b){
+  a = (a || '').trim(); b = (b || '').replace(/^[\s:,;\-–]+/, '').trim();
+  return a && b ? a + ' ' + b : (a || b);
+}
+function putzen(t, feld){
+  t = String(t || '').replace(/\s+/g, ' ').replace(/^[\s:,.;\-–]+/, '').replace(/[\s,;:\-–]+$/, '').trim();
+  // Füllwörter am Anfang weglassen, z. B. «Ergebnis war ein 30. Rang» → «30. Rang»
+  if (feld !== 'titel' && feld !== 'aufgabe'){
+    t = t.replace(/^(ist|war|sind|waren|lautet|lauten)\s+/i, '');
+    if (feld === 'ergebnis') t = t.replace(/^(ein|eine|einen)\s+(?=\d)/i, '');
   }
-  if (teile.titel.length > 120){
-    const rest = teile.titel.slice(120);
-    teile.titel = teile.titel.slice(0, 120);
-    if (!teile.aufgabe) teile.aufgabe = putzen(rest, 'aufgabe');
-  }
-  return teile;
+  t = t.replace(/\b(\d+)\s+(Rang|Platz)\b/g, '$1. $2');
+  if (feld === 'aufgabe' || feld === 'ergebnis'){
+    if (t && !/[.!?]$/.test(t) && /[.!?]\s/.test(t)) t += '.';
+  } else t = t.replace(/\.+$/, '');
+  if (feld === 'kennzahl' || feld === 'beleg') return t;
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
 }
 function kategorieFinden(gesagt){
-  const g = gesagt.toLowerCase().replace(/[^a-zäöü]/g, '');
+  const g = String(gesagt || '').toLowerCase().replace(/[^a-zäöü]/g, '');
   if (!g) return '';
   return state.kategorien.find(k => k.toLowerCase().replace(/[^a-zäöü]/g, '') === g) ||
          state.kategorien.find(k => { const n = k.toLowerCase().replace(/[^a-zäöü]/g, ''); return n.startsWith(g) || g.startsWith(n); }) || '';
 }
+// Alle Felder des Diktats zusammenführen und bereinigen
+function diktatAuswerten(basis){
+  const ziel = { titel:'', aufgabe:'', ergebnis:'', kennzahl:'', beleg:'', kategorie:'' };
+  DFELDER.concat('kategorie').forEach(f => verteile(basis[f], f).teile.forEach(([z, t]) => ziel[z] = verbinden(ziel[z], t)));
+  Object.keys(ziel).forEach(k => ziel[k] = putzen(ziel[k], k));
+  // Alles im Titel gesagt: erster Satz = Titel, Rest = Aufgabe
+  if (!ziel.aufgabe){
+    const satz = ziel.titel.match(/^(.+?[.!?])\s+(.+)$/);
+    if (satz){ ziel.titel = putzen(satz[1], 'titel'); ziel.aufgabe = putzen(satz[2], 'aufgabe'); }
+  }
+  if (ziel.titel.length > 120){
+    ziel.aufgabe = putzen(verbinden(ziel.titel.slice(120), ziel.aufgabe), 'aufgabe');
+    ziel.titel = ziel.titel.slice(0, 120);
+  }
+  return ziel;
+}
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let erkennung = null, hoertZu = false, diktatBasis = '', direktGeht = !!SR;
+let erkennung = null, hoertZu = false, direktGeht = !!SR, aktiv = 'titel';
+let dbasis = {}, sitz = [];   // dbasis: fester Text je Feld; sitz: Ergebnisse der laufenden Erkennung
 
-function hlAktualisieren(){
-  const t = $('d-text').value;
-  $('d-hl').innerHTML = esc(t).replace(/(^|[^-\wäöüÄÖÜ])(aufgaben?|ergebnis(se)?|kennzahl(en)?|belege?|kategorie)(?![-\wäöüÄÖÜ])/gi, '$1<b>$2</b>') + '\n';
-  $('d-hl').scrollTop = $('d-text').scrollTop;
-  $('d-go').disabled = $('d-go-oben').disabled = !t.trim();
+function zielSetzen(f){
+  aktiv = f;
+  // Noch nicht abgeschlossene Erkennung bleibt im bisherigen Feld; alles Neue geht ins gewählte Feld
+  dRender();
 }
-$('d-text').addEventListener('input', () => { diktatBasis = $('d-text').value; hlAktualisieren(); });
-$('d-text').addEventListener('scroll', () => { $('d-hl').scrollTop = $('d-text').scrollTop; });
+function dRender(){
+  const live = {}, zw = {};
+  DFELDER.concat('kategorie').forEach(f => { live[f] = ''; zw[f] = ''; });
+  sitz.forEach(r => {
+    if (r.final) r.teile.forEach(([f, t]) => live[f] = verbinden(live[f], t));
+    else if (r.zwischen) zw[r.start] = verbinden(zw[r.start], r.zwischen);
+  });
+  DFELDER.forEach(f => {
+    const el = $('d-t-' + f), fest = verbinden(dbasis[f], live[f]);
+    if (document.activeElement !== el)
+      el.innerHTML = esc(fest) + (zw[f] ? (fest ? ' ' : '') + '<span class="zw">' + esc(zw[f]) + '</span>' : '');
+    el.classList.toggle('live', hoertZu);
+    el.contentEditable = hoertZu ? 'false' : 'true';
+    const voll = !!(fest || zw[f]);
+    document.querySelector('.ziel[data-f="' + f + '"]').classList.toggle('akt', f === aktiv);
+    document.querySelector('.ziel[data-f="' + f + '"] .ok').textContent = voll && f !== aktiv ? '✓' : '';
+    document.querySelector('.vf[data-f="' + f + '"]').classList.toggle('akt', f === aktiv);
+  });
+  const etwas = DFELDER.some(f => verbinden(dbasis[f], live[f]) || zw[f]) || !!dbasis.kategorie || !!live.kategorie;
+  $('d-go').disabled = $('d-go-oben').disabled = !etwas;
+}
+function sitzUebernehmen(){
+  sitz.forEach(r => { if (r.final) r.teile.forEach(([f, t]) => dbasis[f] = verbinden(dbasis[f], t)); });
+  const gehoert = sitz.some(r => r.final && r.teile.length);
+  sitz = [];
+  return gehoert;
+}
 
 function statusSetzen(modus){
   const mic = $('d-mic'), st = $('d-status');
   mic.classList.toggle('an', modus === 'an');
   mic.classList.toggle('aus', modus !== 'an');
   st.classList.toggle('aus', modus !== 'an');
-  st.textContent = modus === 'an' ? '● Ich höre zu …'
-    : modus === 'tastatur' ? 'Tippe auf das Mikrofon deiner Tastatur und sprich'
-    : 'Pausiert – tippe aufs Mikrofon zum Weitersprechen';
+  st.textContent = modus === 'an' ? '● Ich höre zu – Knöpfe wählen das Feld'
+    : modus === 'tastatur' ? 'Feld wählen, dann aufs Mikrofon deiner Tastatur tippen'
+    : 'Pausiert – Felder antippen zum Korrigieren, Mikrofon zum Weitersprechen';
 }
 function zuhoerenStarten(){
   if (!direktGeht) return tastaturModus();
   try {
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     erkennung = new SR();
     erkennung.lang = 'de-CH';
     erkennung.continuous = true;
     erkennung.interimResults = true;
-    diktatBasis = $('d-text').value.trim();
+    sitz = [];
     erkennung.onresult = ev => {
-      let fertig = '', zwischen = '';
       for (let i = 0; i < ev.results.length; i++){
-        const r = ev.results[i];
-        if (r.isFinal) fertig += r[0].transcript.trim() + ' '; else zwischen += r[0].transcript;
+        const r = ev.results[i], text = r[0].transcript;
+        if (!sitz[i]) sitz[i] = { start: aktiv, final: false, zwischen: '' };
+        const s = sitz[i];
+        if (r.isFinal && !s.final){
+          const v = verteile(text, s.start);
+          s.final = true; s.teile = v.teile; s.zwischen = '';
+          // Gesprochenes Schlüsselwort schaltet das Ziel um (auch für schon begonnene Folgesätze)
+          if (v.ende !== s.start){
+            aktiv = v.ende;
+            for (let j = i + 1; j < sitz.length; j++) if (sitz[j] && !sitz[j].final) sitz[j].start = aktiv;
+          }
+        } else if (!r.isFinal) s.zwischen = text;
       }
-      const neu = (fertig + zwischen).replace(/\s+/g, ' ').trim();
-      $('d-text').value = ((diktatBasis ? diktatBasis + ' ' : '') + neu).replace(/\s+/g, ' ');
-      erkennung._fertig = fertig.trim();
-      hlAktualisieren();
-      $('d-text').scrollTop = $('d-text').scrollHeight;
+      dRender();
     };
     erkennung.onerror = ev => {
       if (['not-allowed','service-not-allowed','audio-capture','network','language-not-supported'].indexOf(ev.error) >= 0){
@@ -763,40 +816,58 @@ function zuhoerenStarten(){
       }
     };
     erkennung.onend = () => {
-      // Abschnitt übernehmen und – falls noch aktiv – automatisch weiter zuhören (Android stoppt bei Pausen)
-      const gehoert = !!(erkennung && erkennung._fertig);
-      if (gehoert) diktatBasis = ((diktatBasis ? diktatBasis + ' ' : '') + erkennung._fertig).replace(/\s+/g, ' ').trim();
-      $('d-text').value = diktatBasis; hlAktualisieren();
-      // Nur weiter zuhören, wenn im letzten Abschnitt etwas gesagt wurde – sonst pausieren (kein Dauer-Piepen)
-      if (hoertZu && direktGeht && gehoert){ try { erkennung._fertig = ''; erkennung.start(); return; } catch(e){} }
-      hoertZu = false; if (direktGeht) statusSetzen('pause');
+      const gehoert = sitzUebernehmen();
+      // Android beendet bei Sprechpausen – dann gleich weiter zuhören, aber nicht bei Stille (kein Dauer-Piepen)
+      if (hoertZu && direktGeht && gehoert){ try { erkennung.start(); dRender(); return; } catch(e){} }
+      hoertZu = false;
+      if (direktGeht) statusSetzen('pause');
+      dRender();
     };
-    erkennung.start(); erkennung._fertig = '';
-    hoertZu = true; statusSetzen('an');
+    erkennung.start();
+    hoertZu = true; statusSetzen('an'); dRender();
   } catch(e){ direktGeht = false; tastaturModus(); }
 }
 function zuhoerenStoppen(){
   hoertZu = false;
   if (erkennung){ try { erkennung.stop(); } catch(e){} }
 }
+function feldFokussieren(f){
+  const el = $('d-t-' + f);
+  el.contentEditable = 'true'; el.focus();
+  const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
 function tastaturModus(){
-  statusSetzen('tastatur');
-  $('d-text').focus();
+  hoertZu = false; statusSetzen('tastatur'); dRender(); feldFokussieren(aktiv);
 }
 function diktatOeffnen(){
-  $('d-text').value = ''; diktatBasis = ''; hlAktualisieren();
-  $('dsheet').classList.remove('hidden');
+  dbasis = { titel:'', aufgabe:'', ergebnis:'', kennzahl:'', beleg:'', kategorie:'' }; sitz = []; aktiv = 'titel';
+  $('dsheet').classList.remove('hidden'); dRender();
   if (direktGeht) zuhoerenStarten(); else tastaturModus();
 }
 function diktatSchliessen(){
-  zuhoerenStoppen(); erkennung = null;
+  zuhoerenStoppen(); sitzUebernehmen(); erkennung = null;
   $('dsheet').classList.add('hidden');
 }
 function diktatZuruecksetzen(){
   ['f-titel','f-aufgabe','f-ergebnis','f-kennzahl','f-beleg','f-kat'].forEach(id => $(id).classList.remove('auto','fehlt'));
   $('dikt-hint').className = 'dikt-hint';
-  $('dikt-hint').textContent = 'Alles in einem Zug sagen, die App füllt die Felder aus';
+  $('dikt-hint').textContent = 'Sprechen und mit Knöpfen wählen, wohin der Text kommt';
 }
+// Ziel-Knöpfe: Fokus nicht vom Feld wegnehmen (Tastatur-Diktat soll weiterlaufen)
+document.querySelectorAll('.ziel').forEach(b => {
+  b.addEventListener('mousedown', e => e.preventDefault());
+  b.addEventListener('click', () => { zielSetzen(b.dataset.f); if (!hoertZu) feldFokussieren(b.dataset.f); });
+});
+// Vorschau: während des Zuhörens wählt ein Tipp das Feld, sonst wird es bearbeitet
+document.querySelectorAll('.vf').forEach(v => v.addEventListener('click', () => {
+  if (hoertZu) zielSetzen(v.dataset.f);
+  else if (document.activeElement !== $('d-t-' + v.dataset.f)){ aktiv = v.dataset.f; dRender(); feldFokussieren(v.dataset.f); }
+}));
+DFELDER.forEach(f => {
+  $('d-t-' + f).addEventListener('input', () => { dbasis[f] = $('d-t-' + f).innerText.replace(/\s+/g, ' ').trim(); dRender(); });
+  $('d-t-' + f).addEventListener('focus', () => { if (!hoertZu && aktiv !== f){ aktiv = f; dRender(); } });
+});
 $('dikt-btn').addEventListener('click', diktatOeffnen);
 $('d-abbrechen').addEventListener('click', diktatSchliessen);
 $('d-mic').addEventListener('click', () => {
@@ -805,9 +876,8 @@ $('d-mic').addEventListener('click', () => {
 });
 $('d-go-oben').addEventListener('click', () => $('d-go').click());
 $('d-go').addEventListener('click', () => {
-  const text = $('d-text').value;
   diktatSchliessen();
-  const t = diktatZerlegen(text);
+  const t = diktatAuswerten(dbasis);
   diktatZuruecksetzen();
   const setze = (id, wert) => { if (wert){ $(id).value = wert; $(id).classList.add('auto'); } };
   setze('f-titel', t.titel); setze('f-aufgabe', t.aufgabe); setze('f-ergebnis', t.ergebnis);
