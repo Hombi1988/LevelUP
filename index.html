@@ -210,7 +210,10 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
 .ziel.akt{border-color:var(--accent);background:rgba(62,207,142,.15);color:var(--accent);box-shadow:0 0 14px rgba(62,207,142,.3)}
 .ziel .ok{display:block;height:14px;font-size:12px;color:var(--accent)}
 .vorschau{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px}
-.vf{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.vf{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 40px 8px 12px;cursor:pointer}
+.vf .x{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--muted);font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+.vf .x:active{color:var(--danger);border-color:var(--danger)}
+.vf .x.weg{visibility:hidden}
 .vf.akt{border-color:var(--accent);box-shadow:0 0 0 2px rgba(62,207,142,.15)}
 .vf .l{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
 .vf.akt .l{color:var(--accent)}
@@ -293,7 +296,7 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
       <h3>Alles löschen</h3>
       <div class="stack"><button class="danger" id="alles-loeschen">Alle Einträge löschen</button></div>
     </div>
-    <div class="footer">Level UP · By René Homberger · v2.8</div>
+    <div class="footer">Level UP · By René Homberger · v2.9</div>
   </section>
 </main>
 
@@ -375,11 +378,11 @@ nav .dot{position:absolute;top:8px;left:calc(50% + 8px);width:8px;height:8px;bor
       <button type="button" class="ziel" data-f="beleg">Beleg<span class="ok"></span></button>
     </div>
     <div class="vorschau" id="d-vorschau">
-      <div class="vf" data-f="titel"><div class="l">Was hast du erreicht?</div><div class="t" id="d-t-titel"></div></div>
-      <div class="vf" data-f="aufgabe"><div class="l">Aufgabe</div><div class="t" id="d-t-aufgabe"></div></div>
-      <div class="vf" data-f="ergebnis"><div class="l">Ergebnis</div><div class="t" id="d-t-ergebnis"></div></div>
-      <div class="vf" data-f="kennzahl"><div class="l">Kennzahl</div><div class="t" id="d-t-kennzahl"></div></div>
-      <div class="vf" data-f="beleg"><div class="l">Beleg</div><div class="t" id="d-t-beleg"></div></div>
+      <div class="vf" data-f="titel"><button type="button" class="x" aria-label="Feld leeren">✕</button><div class="l">Was hast du erreicht?</div><div class="t" id="d-t-titel"></div></div>
+      <div class="vf" data-f="aufgabe"><button type="button" class="x" aria-label="Feld leeren">✕</button><div class="l">Aufgabe</div><div class="t" id="d-t-aufgabe"></div></div>
+      <div class="vf" data-f="ergebnis"><button type="button" class="x" aria-label="Feld leeren">✕</button><div class="l">Ergebnis</div><div class="t" id="d-t-ergebnis"></div></div>
+      <div class="vf" data-f="kennzahl"><button type="button" class="x" aria-label="Feld leeren">✕</button><div class="l">Kennzahl</div><div class="t" id="d-t-kennzahl"></div></div>
+      <div class="vf" data-f="beleg"><button type="button" class="x" aria-label="Feld leeren">✕</button><div class="l">Beleg</div><div class="t" id="d-t-beleg"></div></div>
     </div>
     <button class="dgo" id="d-go" style="margin-top:10px">Übernehmen</button>
   </div>
@@ -759,6 +762,7 @@ function dRender(){
     el.classList.toggle('live', hoertZu);
     el.contentEditable = hoertZu ? 'false' : 'true';
     const voll = !!(fest || zw[f]);
+    document.querySelector('.vf[data-f="' + f + '"] .x').classList.toggle('weg', !voll);
     document.querySelector('.ziel[data-f="' + f + '"]').classList.toggle('akt', f === aktiv);
     document.querySelector('.ziel[data-f="' + f + '"] .ok').textContent = voll && f !== aktiv ? '✓' : '';
     document.querySelector('.vf[data-f="' + f + '"]').classList.toggle('akt', f === aktiv);
@@ -796,6 +800,7 @@ function zuhoerenStarten(){
         const r = ev.results[i], text = r[0].transcript;
         if (!sitz[i]) sitz[i] = { start: aktiv, final: false, zwischen: '' };
         const s = sitz[i];
+        if (s.verwerfen){ if (r.isFinal){ s.final = true; s.teile = []; } continue; }
         if (r.isFinal && !s.final){
           const v = verteile(text, s.start);
           s.final = true; s.teile = v.teile; s.zwischen = '';
@@ -858,6 +863,22 @@ function diktatZuruecksetzen(){
 document.querySelectorAll('.ziel').forEach(b => {
   b.addEventListener('mousedown', e => e.preventDefault());
   b.addEventListener('click', () => { zielSetzen(b.dataset.f); if (!hoertZu) feldFokussieren(b.dataset.f); });
+});
+// Feld leeren: fester Text, erkannte Sätze und ein gerade gesprochener Satz in diesem Feld fallen weg
+function feldLeeren(f){
+  dbasis[f] = '';
+  sitz.forEach(r => {
+    if (r.final) r.teile = r.teile.filter(t => t[0] !== f);
+    else if (r.start === f){ r.verwerfen = true; r.zwischen = ''; }
+  });
+  aktiv = f;
+  $('d-t-' + f).innerHTML = '';
+  dRender();
+  if (!hoertZu) feldFokussieren(f);
+}
+document.querySelectorAll('.vf .x').forEach(x => {
+  x.addEventListener('mousedown', e => e.preventDefault());
+  x.addEventListener('click', e => { e.stopPropagation(); feldLeeren(x.closest('.vf').dataset.f); });
 });
 // Vorschau: während des Zuhörens wählt ein Tipp das Feld, sonst wird es bearbeitet
 document.querySelectorAll('.vf').forEach(v => v.addEventListener('click', () => {
